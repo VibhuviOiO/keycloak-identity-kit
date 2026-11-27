@@ -13,7 +13,7 @@ jobs:
   compose:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate versions
         run: grep -E '^(KEYCLOAK_VERSION|IDENTITY_CONSOLE_VERSION|KEYCLOAK_LOGIN_THEME_VERSION)=' versions.env
       - name: Validate compose with test env
