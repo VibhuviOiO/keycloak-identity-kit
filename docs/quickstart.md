@@ -1,5 +1,33 @@
 # Quickstart
 
+## Localhost, no DNS
+
+This path uses HTTP and `localhost`; no DNS, TLS or Caddy.
+
+```bash
+cp .env.local.example .env.local
+docker compose --env-file .env.local -f compose/local.yaml up -d
+docker compose --env-file .env.local -f compose/local.yaml --profile cli run --rm bootstrap
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+Keycloak admin:
+
+```text
+http://localhost:8080/admin
+```
+
+The local client config is `config/local/clients.conf`. It uses
+`http://localhost:3000` as the redirect/base URL. This stack is local only;
+do not expose it.
+
+## Production
+
 ## 1. Environment
 
 ```bash

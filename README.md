@@ -13,6 +13,16 @@ vibhuvioio/identity-console:1.0.0
 
 Versions are pinned in [`versions.env`](versions.env).
 
+## Localhost, no DNS
+
+```bash
+cp .env.local.example .env.local
+docker compose --env-file .env.local -f compose/local.yaml up -d
+docker compose --env-file .env.local -f compose/local.yaml --profile cli run --rm bootstrap
+```
+
+Open `http://localhost:3000`. No DNS, TLS or Caddy.
+
 ## Single node
 
 ```bash
