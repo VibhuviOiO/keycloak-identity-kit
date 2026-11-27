@@ -1,5 +1,7 @@
 # Keycloak Identity Kit
 
+Docs: [Quickstart](docs/quickstart.md) · [Operations](docs/operations.md) · [HA](docs/ha.md) · [Screenshots](docs/screenshots.md).
+
 Deployment kit for **Identity Console for Keycloak**.
 
 This repository does not contain app or theme source. It pulls:
