@@ -1,0 +1,23 @@
+name: Kit validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate versions
+        run: grep -E '^(KEYCLOAK_VERSION|IDENTITY_CONSOLE_VERSION|KEYCLOAK_LOGIN_THEME_VERSION)=' versions.env
+      - name: Validate compose with test env
+        run: |
+          cp .env.example .env
+          sed -i 's/^DB_PASSWORD=.*/DB_PASSWORD=test/; s/^ACCOUNT_DB_PASSWORD=.*/ACCOUNT_DB_PASSWORD=test/; s/^SMTP_HOST=.*/SMTP_HOST=smtp.example.com/' .env
+          docker compose --env-file .env -f compose/single-node.yaml config -q
